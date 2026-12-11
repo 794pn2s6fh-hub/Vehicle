@@ -1,0 +1,116 @@
+name: Build Vehicle IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: xcode-27
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate Vehicle project
+        shell: bash
+        run: |
+          if [[ -d "$GITHUB_WORKSPACE/VehicleProject/Vehicle.xcodeproj" ]]; then
+            PROJECT_DIR="$GITHUB_WORKSPACE/VehicleProject"
+          elif [[ -d "$GITHUB_WORKSPACE/Vehicle.xcodeproj" ]]; then
+            PROJECT_DIR="$GITHUB_WORKSPACE"
+          else
+            echo "Vehicle.xcodeproj was not found in the repository root or VehicleProject/."
+            exit 1
+          fi
+
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Using project directory: $PROJECT_DIR"
+
+      - name: Install Rust toolchain and iOS targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+
+      - name: Show build toolchain
+        run: |
+          xcodebuild -version
+          rustc --version
+          cargo --version
+
+      - name: Build Airlift FFI XCFramework
+        shell: bash
+        run: |
+          cd "$PROJECT_DIR"
+          chmod +x ./build-airlift-ffi.sh
+          ./build-airlift-ffi.sh
+
+          if grep -q "git-lfs.github.com/spec" \
+            External/AirliftFFI.xcframework/ios-arm64/libairlift_ffi.a; then
+            echo "Airlift device library is still a Git LFS pointer, not a compiled archive."
+            exit 1
+          fi
+
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild \
+            -resolvePackageDependencies \
+            -project "$PROJECT_DIR/Vehicle.xcodeproj" \
+            -scheme Vehicle
+
+      - name: Build Vehicle for iOS
+        shell: bash
+        run: |
+          DERIVED_DATA="$RUNNER_TEMP/VehicleDerivedData"
+
+          xcodebuild \
+            -project "$PROJECT_DIR/Vehicle.xcodeproj" \
+            -scheme Vehicle \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED_DATA" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+          APP_PATH="$DERIVED_DATA/Build/Products/Release-iphoneos/Vehicle.app"
+          if [[ ! -d "$APP_PATH" ]]; then
+            echo "Build completed without producing Vehicle.app at: $APP_PATH"
+            exit 1
+          fi
+
+          echo "APP_PATH=$APP_PATH" >> "$GITHUB_ENV"
+
+      - name: Package unsigned IPA
+        shell: bash
+        run: |
+          IPA_ROOT="$RUNNER_TEMP/VehicleIPA"
+          mkdir -p "$IPA_ROOT/Payload"
+          ditto "$APP_PATH" "$IPA_ROOT/Payload/Vehicle.app"
+
+          cd "$IPA_ROOT"
+          /usr/bin/zip -qry -X "$GITHUB_WORKSPACE/Vehicle.ipa" Payload
+
+          if [[ ! -s "$GITHUB_WORKSPACE/Vehicle.ipa" ]]; then
+            echo "Vehicle.ipa was not created."
+            exit 1
+          fi
+
+          echo "Created: $GITHUB_WORKSPACE/Vehicle.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vehicle-unsigned-IPA
+          path: Vehicle.ipa
+          if-no-files-found: error
+          retention-days: 14
