@@ -1,0 +1,765 @@
+[
+  {
+    "width": 750,
+    "height": 1334,
+    "models": [
+      {
+        "name": "iPhone 6s",
+        "ids": [
+          "iPhone8,1"
+        ]
+      },
+      {
+        "name": "iPhone 7",
+        "ids": [
+          "iPhone9,1",
+          "iPhone9,3"
+        ]
+      },
+      {
+        "name": "iPhone 8",
+        "ids": [
+          "iPhone10,1",
+          "iPhone10,4"
+        ]
+      },
+      {
+        "name": "iPhone SE 2",
+        "ids": [
+          "iPhone12,8"
+        ]
+      },
+      {
+        "name": "iPhone SE 3",
+        "ids": [
+          "iPhone14,6"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1080,
+    "height": 1920,
+    "models": [
+      {
+        "name": "iPhone 6s Plus",
+        "ids": [
+          "iPhone8,2"
+        ]
+      },
+      {
+        "name": "iPhone 7 Plus",
+        "ids": [
+          "iPhone9,2",
+          "iPhone9,4"
+        ]
+      },
+      {
+        "name": "iPhone 8 Plus",
+        "ids": [
+          "iPhone10,2",
+          "iPhone10,5"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 640,
+    "height": 1136,
+    "models": [
+      {
+        "name": "iPhone SE",
+        "ids": [
+          "iPhone8,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1125,
+    "height": 2436,
+    "models": [
+      {
+        "name": "iPhone X",
+        "ids": [
+          "iPhone10,3",
+          "iPhone10,6"
+        ]
+      },
+      {
+        "name": "iPhone XS",
+        "ids": [
+          "iPhone11,2"
+        ]
+      },
+      {
+        "name": "iPhone 11 Pro",
+        "ids": [
+          "iPhone12,3"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1242,
+    "height": 2688,
+    "models": [
+      {
+        "name": "iPhone XS Max",
+        "ids": [
+          "iPhone11,4",
+          "iPhone11,6"
+        ]
+      },
+      {
+        "name": "iPhone 11 Pro Max",
+        "ids": [
+          "iPhone12,5"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 828,
+    "height": 1792,
+    "models": [
+      {
+        "name": "iPhone XR",
+        "ids": [
+          "iPhone11,8"
+        ]
+      },
+      {
+        "name": "iPhone 11",
+        "ids": [
+          "iPhone12,1"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1170,
+    "height": 2532,
+    "models": [
+      {
+        "name": "iPhone 12",
+        "ids": [
+          "iPhone13,2"
+        ]
+      },
+      {
+        "name": "iPhone 12 Pro",
+        "ids": [
+          "iPhone13,3"
+        ]
+      },
+      {
+        "name": "iPhone 13",
+        "ids": [
+          "iPhone14,5"
+        ]
+      },
+      {
+        "name": "iPhone 13 Pro",
+        "ids": [
+          "iPhone14,2"
+        ]
+      },
+      {
+        "name": "iPhone 14",
+        "ids": [
+          "iPhone14,7"
+        ]
+      },
+      {
+        "name": "iPhone 16e",
+        "ids": [
+          "iPhone17,5"
+        ]
+      },
+      {
+        "name": "iPhone 17e",
+        "ids": [
+          "iPhone18,5"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1080,
+    "height": 2340,
+    "models": [
+      {
+        "name": "iPhone 12 mini",
+        "ids": [
+          "iPhone13,1"
+        ]
+      },
+      {
+        "name": "iPhone 13 mini",
+        "ids": [
+          "iPhone14,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1284,
+    "height": 2778,
+    "models": [
+      {
+        "name": "iPhone 12 Pro Max",
+        "ids": [
+          "iPhone13,4"
+        ]
+      },
+      {
+        "name": "iPhone 13 Pro Max",
+        "ids": [
+          "iPhone14,3"
+        ]
+      },
+      {
+        "name": "iPhone 14 Plus",
+        "ids": [
+          "iPhone14,8"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1179,
+    "height": 2556,
+    "models": [
+      {
+        "name": "iPhone 14 Pro",
+        "ids": [
+          "iPhone15,2"
+        ]
+      },
+      {
+        "name": "iPhone 15",
+        "ids": [
+          "iPhone15,4"
+        ]
+      },
+      {
+        "name": "iPhone 15 Pro",
+        "ids": [
+          "iPhone16,1"
+        ]
+      },
+      {
+        "name": "iPhone 16",
+        "ids": [
+          "iPhone17,3"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1290,
+    "height": 2796,
+    "models": [
+      {
+        "name": "iPhone 14 Pro Max",
+        "ids": [
+          "iPhone15,3"
+        ]
+      },
+      {
+        "name": "iPhone 15 Plus",
+        "ids": [
+          "iPhone15,5"
+        ]
+      },
+      {
+        "name": "iPhone 15 Pro Max",
+        "ids": [
+          "iPhone16,2"
+        ]
+      },
+      {
+        "name": "iPhone 16 Plus",
+        "ids": [
+          "iPhone17,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1206,
+    "height": 2622,
+    "models": [
+      {
+        "name": "iPhone 16 Pro",
+        "ids": [
+          "iPhone17,1"
+        ]
+      },
+      {
+        "name": "iPhone 17",
+        "ids": [
+          "iPhone18,3"
+        ]
+      },
+      {
+        "name": "iPhone 17 Pro",
+        "ids": [
+          "iPhone18,1"
+        ]
+      },
+      {
+        "name": "iPhone 18 Pro",
+        "ids": [
+          "iPhone19,2"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1320,
+    "height": 2868,
+    "models": [
+      {
+        "name": "iPhone 16 Pro Max",
+        "ids": [
+          "iPhone17,2"
+        ]
+      },
+      {
+        "name": "iPhone 17 Pro Max",
+        "ids": [
+          "iPhone18,2"
+        ]
+      },
+      {
+        "name": "iPhone 18 Pro Max",
+        "ids": [
+          "iPhone19,3",
+          "iPhone19,7"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1260,
+    "height": 2736,
+    "models": [
+      {
+        "name": "iPhone Air",
+        "ids": [
+          "iPhone18,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1878,
+    "height": 2670,
+    "models": [
+      {
+        "name": "iPhone Duo (Inner)",
+        "ids": [
+          "iPhone19,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1398,
+    "height": 2034,
+    "models": [
+      {
+        "name": "iPhone Duo (Outer)",
+        "ids": [
+          "iPhone19,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "models": [
+      {
+        "name": "iPad 2",
+        "ids": [
+          "iPad2,1",
+          "iPad2,2",
+          "iPad2,3",
+          "iPad2,4"
+        ]
+      },
+      {
+        "name": "iPad mini",
+        "ids": [
+          "iPad2,5",
+          "iPad2,6",
+          "iPad2,7"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1536,
+    "height": 2048,
+    "models": [
+      {
+        "name": "iPad 3",
+        "ids": [
+          "iPad3,1",
+          "iPad3,2",
+          "iPad3,3"
+        ]
+      },
+      {
+        "name": "iPad 4",
+        "ids": [
+          "iPad3,4",
+          "iPad3,5",
+          "iPad3,6"
+        ]
+      },
+      {
+        "name": "iPad Air",
+        "ids": [
+          "iPad4,1",
+          "iPad4,2",
+          "iPad4,3"
+        ]
+      },
+      {
+        "name": "iPad Air 2",
+        "ids": [
+          "iPad5,3",
+          "iPad5,4"
+        ]
+      },
+      {
+        "name": "iPad 5",
+        "ids": [
+          "iPad6,11",
+          "iPad6,12"
+        ]
+      },
+      {
+        "name": "iPad 6",
+        "ids": [
+          "iPad7,5",
+          "iPad7,6"
+        ]
+      },
+      {
+        "name": "iPad mini 2",
+        "ids": [
+          "iPad4,4",
+          "iPad4,5",
+          "iPad4,6"
+        ]
+      },
+      {
+        "name": "iPad mini 3",
+        "ids": [
+          "iPad4,7",
+          "iPad4,8",
+          "iPad4,9"
+        ]
+      },
+      {
+        "name": "iPad mini 4",
+        "ids": [
+          "iPad5,1",
+          "iPad5,2"
+        ]
+      },
+      {
+        "name": "iPad mini 5",
+        "ids": [
+          "iPad11,1",
+          "iPad11,2"
+        ]
+      },
+      {
+        "name": "iPad Pro 9.7″",
+        "ids": [
+          "iPad6,3",
+          "iPad6,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1668,
+    "height": 2224,
+    "models": [
+      {
+        "name": "iPad Air 3",
+        "ids": [
+          "iPad11,3",
+          "iPad11,4"
+        ]
+      },
+      {
+        "name": "iPad Pro 10.5″",
+        "ids": [
+          "iPad7,3",
+          "iPad7,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1620,
+    "height": 2160,
+    "models": [
+      {
+        "name": "iPad 7",
+        "ids": [
+          "iPad7,11",
+          "iPad7,12"
+        ]
+      },
+      {
+        "name": "iPad 8",
+        "ids": [
+          "iPad11,6",
+          "iPad11,7"
+        ]
+      },
+      {
+        "name": "iPad 9",
+        "ids": [
+          "iPad12,1",
+          "iPad12,2"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1640,
+    "height": 2360,
+    "models": [
+      {
+        "name": "iPad 10",
+        "ids": [
+          "iPad13,18",
+          "iPad13,19"
+        ]
+      },
+      {
+        "name": "iPad A16",
+        "ids": [
+          "iPad15,7",
+          "iPad15,8"
+        ]
+      },
+      {
+        "name": "iPad Air 4",
+        "ids": [
+          "iPad13,1",
+          "iPad13,2"
+        ]
+      },
+      {
+        "name": "iPad Air 5",
+        "ids": [
+          "iPad13,16",
+          "iPad13,17"
+        ]
+      },
+      {
+        "name": "iPad Air 11″ M2",
+        "ids": [
+          "iPad14,8",
+          "iPad14,9"
+        ]
+      },
+      {
+        "name": "iPad Air 11″ M3",
+        "ids": [
+          "iPad15,3",
+          "iPad15,4"
+        ]
+      },
+      {
+        "name": "iPad Air 11″ M4",
+        "ids": [
+          "iPad16,8",
+          "iPad16,9"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 2048,
+    "height": 2732,
+    "models": [
+      {
+        "name": "iPad Air 13″ M2",
+        "ids": [
+          "iPad14,10",
+          "iPad14,11"
+        ]
+      },
+      {
+        "name": "iPad Air 13″ M3",
+        "ids": [
+          "iPad15,5",
+          "iPad15,6"
+        ]
+      },
+      {
+        "name": "iPad Air 13″ M4",
+        "ids": [
+          "iPad16,10",
+          "iPad16,11"
+        ]
+      },
+      {
+        "name": "iPad Pro 12.9″",
+        "ids": [
+          "iPad6,7",
+          "iPad6,8"
+        ]
+      },
+      {
+        "name": "iPad Pro 12.9″ (2)",
+        "ids": [
+          "iPad7,1",
+          "iPad7,2"
+        ]
+      },
+      {
+        "name": "iPad Pro 12.9″ (3)",
+        "ids": [
+          "iPad8,5",
+          "iPad8,6",
+          "iPad8,7",
+          "iPad8,8"
+        ]
+      },
+      {
+        "name": "iPad Pro 12.9″ (4)",
+        "ids": [
+          "iPad8,11",
+          "iPad8,12"
+        ]
+      },
+      {
+        "name": "iPad Pro 12.9″ (5)",
+        "ids": [
+          "iPad13,8",
+          "iPad13,9",
+          "iPad13,10",
+          "iPad13,11"
+        ]
+      },
+      {
+        "name": "iPad Pro 12.9″ (6)",
+        "ids": [
+          "iPad14,5",
+          "iPad14,6"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1488,
+    "height": 2266,
+    "models": [
+      {
+        "name": "iPad mini 6",
+        "ids": [
+          "iPad14,1",
+          "iPad14,2"
+        ]
+      },
+      {
+        "name": "iPad mini A17 Pro",
+        "ids": [
+          "iPad16,1",
+          "iPad16,2"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1668,
+    "height": 2388,
+    "models": [
+      {
+        "name": "iPad Pro 11″",
+        "ids": [
+          "iPad8,1",
+          "iPad8,2",
+          "iPad8,3",
+          "iPad8,4"
+        ]
+      },
+      {
+        "name": "iPad Pro 11″ (2)",
+        "ids": [
+          "iPad8,9",
+          "iPad8,10"
+        ]
+      },
+      {
+        "name": "iPad Pro 11″ (3)",
+        "ids": [
+          "iPad13,4",
+          "iPad13,5",
+          "iPad13,6",
+          "iPad13,7"
+        ]
+      },
+      {
+        "name": "iPad Pro 11″ (4)",
+        "ids": [
+          "iPad14,3",
+          "iPad14,4"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1668,
+    "height": 2420,
+    "models": [
+      {
+        "name": "iPad Pro 11″ M4",
+        "ids": [
+          "iPad16,3",
+          "iPad16,4"
+        ]
+      },
+      {
+        "name": "iPad Pro 11″ M5",
+        "ids": [
+          "iPad17,1",
+          "iPad17,2"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 2064,
+    "height": 2752,
+    "models": [
+      {
+        "name": "iPad Pro 13″ M4",
+        "ids": [
+          "iPad16,5",
+          "iPad16,6"
+        ]
+      },
+      {
+        "name": "iPad Pro 13″ M5",
+        "ids": [
+          "iPad17,3",
+          "iPad17,4"
+        ]
+      }
+    ]
+  }
+]
