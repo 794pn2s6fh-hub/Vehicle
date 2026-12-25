@@ -1,0 +1,147 @@
+name: Build Vehicle IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: xcode-27
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate Vehicle project
+        shell: bash
+        run: |
+          if [[ -d "$GITHUB_WORKSPACE/VehicleProject/Vehicle.xcodeproj" ]]; then
+            PROJECT_DIR="$GITHUB_WORKSPACE/VehicleProject"
+          elif [[ -d "$GITHUB_WORKSPACE/Vehicle.xcodeproj" ]]; then
+            PROJECT_DIR="$GITHUB_WORKSPACE"
+          else
+            echo "Vehicle.xcodeproj was not found in the repository root or VehicleProject/."
+            exit 1
+          fi
+
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Using project directory: $PROJECT_DIR"
+
+      # Airlift remains linked by the legacy compatibility code, but its Rust
+      # XCFramework is immutable for a given Cargo source tree. Cache the built
+      # framework so ordinary IPA builds do not compile the Rust targets again.
+      - name: Restore Airlift FFI XCFramework cache
+        id: airlift-ffi-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            External/AirliftFFI.xcframework
+            VehicleProject/External/AirliftFFI.xcframework
+          key: airlift-ffi-${{ runner.os }}-${{ hashFiles('AirliftFFI/rust-core/**', '!AirliftFFI/rust-core/target/**', 'VehicleProject/AirliftFFI/rust-core/**', '!VehicleProject/AirliftFFI/rust-core/target/**', 'build-airlift-ffi.sh', 'VehicleProject/build-airlift-ffi.sh') }}
+
+      - name: Install Rust toolchain and iOS targets
+        if: steps.airlift-ffi-cache.outputs.cache-hit != 'true'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+
+      - name: Show build toolchain
+        run: xcodebuild -version
+
+      - name: Build Airlift FFI XCFramework (cache miss only)
+        if: steps.airlift-ffi-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          cd "$PROJECT_DIR"
+          chmod +x ./build-airlift-ffi.sh
+          ./build-airlift-ffi.sh
+
+      - name: Save Airlift FFI XCFramework cache
+        if: success() && steps.airlift-ffi-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            External/AirliftFFI.xcframework
+            VehicleProject/External/AirliftFFI.xcframework
+          key: airlift-ffi-${{ runner.os }}-${{ hashFiles('AirliftFFI/rust-core/**', '!AirliftFFI/rust-core/target/**', 'VehicleProject/AirliftFFI/rust-core/**', '!VehicleProject/AirliftFFI/rust-core/target/**', 'build-airlift-ffi.sh', 'VehicleProject/build-airlift-ffi.sh') }}
+
+      - name: Verify Airlift FFI XCFramework
+        shell: bash
+        run: |
+          DEVICE_LIBRARY="$PROJECT_DIR/External/AirliftFFI.xcframework/ios-arm64/libairlift_ffi.a"
+          SIMULATOR_LIBRARY="$PROJECT_DIR/External/AirliftFFI.xcframework/ios-arm64-simulator/libairlift_ffi.a"
+
+          for library in "$DEVICE_LIBRARY" "$SIMULATOR_LIBRARY"; do
+            if [[ ! -s "$library" ]]; then
+              echo "Required Airlift compatibility library is missing: $library"
+              exit 1
+            fi
+            if grep -q "git-lfs.github.com/spec" "$library"; then
+              echo "Airlift library is a Git LFS pointer, not a compiled archive: $library"
+              exit 1
+            fi
+          done
+
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild \
+            -resolvePackageDependencies \
+            -project "$PROJECT_DIR/Vehicle.xcodeproj" \
+            -scheme Vehicle
+
+      - name: Build Vehicle for iOS
+        shell: bash
+        run: |
+          DERIVED_DATA="$RUNNER_TEMP/VehicleDerivedData"
+
+          xcodebuild \
+            -project "$PROJECT_DIR/Vehicle.xcodeproj" \
+            -scheme Vehicle \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED_DATA" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+          APP_PATH="$DERIVED_DATA/Build/Products/Release-iphoneos/Vehicle.app"
+          if [[ ! -d "$APP_PATH" ]]; then
+            echo "Build completed without producing Vehicle.app at: $APP_PATH"
+            exit 1
+          fi
+
+          echo "APP_PATH=$APP_PATH" >> "$GITHUB_ENV"
+
+      - name: Package unsigned IPA
+        shell: bash
+        run: |
+          IPA_ROOT="$RUNNER_TEMP/VehicleIPA"
+          mkdir -p "$IPA_ROOT/Payload"
+          ditto "$APP_PATH" "$IPA_ROOT/Payload/Vehicle.app"
+
+          cd "$IPA_ROOT"
+          /usr/bin/zip -qry -X "$GITHUB_WORKSPACE/Vehicle.ipa" Payload
+
+          if [[ ! -s "$GITHUB_WORKSPACE/Vehicle.ipa" ]]; then
+            echo "Vehicle.ipa was not created."
+            exit 1
+          fi
+
+          echo "Created: $GITHUB_WORKSPACE/Vehicle.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vehicle-unsigned-IPA
+          path: Vehicle.ipa
+          if-no-files-found: error
+          retention-days: 14
